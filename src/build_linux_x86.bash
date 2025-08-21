@@ -3,4 +3,4 @@ curl -fsSL https://raw.githubusercontent.com/rcedgar/vcxproj_make/3642be1/vcxpro
 
 mkdir -p ../bin
 
-python3 ./vcxproj_make.py
+python3 ./vcxproj_make.py $@

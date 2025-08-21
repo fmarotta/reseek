@@ -5,6 +5,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <string>
+#include <sstream>
 #include <vector>
 #include <set>
 #include <map>
@@ -34,16 +35,22 @@
 
 bool IsDirectory(const string& PathName)
 {
-	std::error_code ec;
-	bool IsDir = std::filesystem::is_directory(PathName);
-	return IsDir;
+    struct stat info;
+    if (stat(PathName.c_str(), &info) != 0) {
+        // Error accessing path (e.g., it doesn't exist)
+        return false;
+    }
+    return (info.st_mode & S_IFMT) == S_IFDIR;
 }
 
 bool IsRegularFile(const string& PathName)
 {
-	std::error_code ec;
-	bool IsFile = std::filesystem::is_regular_file(PathName);
-	return IsFile;
+    struct stat info;
+    if (stat(PathName.c_str(), &info) != 0) {
+        // Error accessing path
+        return false;
+    }
+    return (info.st_mode & S_IFMT) == S_IFREG;
 }
 
 const int SIZE_16 = 16;

@@ -107,7 +107,7 @@ Other options:
 
 #### Build from source on Linux x86
 <pre>
-cd src/; chmod +x build_linux_x86.bash ; ./build_linux_x86.bash
+cd src/; chmod +x build_linux_x86.bash ; ./build_linux_x86.bash --pthread
 </pre>
 
 #### Build from source on OSX x86
